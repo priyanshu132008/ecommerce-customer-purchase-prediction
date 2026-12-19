@@ -8,7 +8,7 @@
 ![Netlify](https://img.shields.io/badge/Deploy-Netlify-00C7B7?logo=netlify)
 
 <!-- TODO: paste the live Netlify URL after first deploy -->
-**Live Dashboard:** _https://ecommerce-purchase-prediction.netlify.app_ (update after deploy)
+**Live Dashboard:** https://loquacious-sunburst-7b5540.netlify.app
 
 Predicting whether an online shopper will complete a purchase from **10,000 customer
 records** (session browsing behavior + demographics, **64.8% baseline conversion
