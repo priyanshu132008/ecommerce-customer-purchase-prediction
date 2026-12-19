@@ -3,19 +3,20 @@
 @tailwind utilities;
 
 body {
-  @apply bg-ink-100 text-ink-900 antialiased;
+  @apply bg-slate-100 text-slate-900 antialiased;
 }
 
-section {
-  @apply rounded-xl bg-white p-5 shadow-sm ring-1 ring-ink-300/50;
+.header-shell {
+  @apply bg-[#0F172A] text-white;
 }
 
-h2 {
-  @apply text-lg font-semibold;
+/* Executive card */
+.card {
+  @apply rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200;
 }
 
-.kpi {
-  @apply rounded-xl bg-white p-4 shadow-sm ring-1 ring-ink-300/50;
+.kpi-dark {
+  @apply rounded-xl bg-[#0F172A] p-4 text-white shadow-lg ring-1 ring-slate-700/60;
 }
 
 table {
@@ -23,9 +24,18 @@ table {
 }
 
 th {
-  @apply border-b border-ink-300 px-2 py-1.5 text-left font-medium text-ink-600;
+  @apply border-b border-slate-200 px-2.5 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500;
 }
 
 td {
-  @apply border-b border-ink-100 px-2 py-1.5;
+  @apply border-b border-slate-100 px-2.5 py-2 tabular-nums;
+}
+
+/* Pulse a stage when inputs change */
+.stage-pulse {
+  animation: stage-pulse 600ms ease-out;
+}
+@keyframes stage-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+  100% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
 }

@@ -41,7 +41,7 @@ export default function AiStrategist() {
 
   return (
     <div>
-      <p className="text-sm text-ink-600">
+      <p className="text-sm text-slate-600">
         Ask the AI marketing analyst anything about this study. Every answer is grounded strictly in the verified numbers from the Python pipeline.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -67,7 +67,7 @@ export default function AiStrategist() {
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="Type your own question…"
-          className="flex-1 rounded-md border border-ink-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+          className="flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
         />
         <button
           type="submit"
@@ -78,7 +78,7 @@ export default function AiStrategist() {
         </button>
       </form>
       {loading && (
-        <div className="mt-3 flex items-center gap-2 text-sm text-ink-600">
+        <div className="mt-3 flex items-center gap-2 text-sm text-slate-600">
           <Sparkles size={14} className="animate-pulse text-brand-500" /> Analyzing the verified study data…
         </div>
       )}
@@ -86,7 +86,24 @@ export default function AiStrategist() {
         <div className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">{error}</div>
       )}
       {answer && !loading && (
-        <div className="mt-3 whitespace-pre-wrap rounded-lg bg-ink-100 p-4 text-sm leading-relaxed">{answer}</div>
+        <div className="mt-3 space-y-2 rounded-lg bg-slate-100 p-4 text-sm leading-relaxed text-slate-800">
+          {answer.split("\n").filter((line) => line.trim()).map((line, i) => {
+            const text = line.replace(/^[\s]*[-•*]\s+/, "• ").replace(/^#{1,3}\s*/, "");
+            const parts = text.split(/(\*\*[^*]+\*\*)/g);
+            const isBullet = text.startsWith("•");
+            return (
+              <p key={i} className={isBullet ? "pl-3 -indent-3" : ""}>
+                {parts.map((part, j) =>
+                  part.startsWith("**") && part.endsWith("**") ? (
+                    <strong key={j} className="font-semibold text-slate-900">{part.slice(2, -2)}</strong>
+                  ) : (
+                    <span key={j}>{part}</span>
+                  )
+                )}
+              </p>
+            );
+          })}
+        </div>
       )}
     </div>
   );
