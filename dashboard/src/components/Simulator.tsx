@@ -14,6 +14,46 @@ const initialInputs: Inputs = Object.fromEntries(
   Object.entries(A.default_inputs).map(([k, v]) => [k, v])
 ) as Inputs;
 
+/** One-click shopper profiles, grounded in the dataset (values sit within the fitted IQR-capped ranges). */
+const PRESETS: { name: string; hint: string; values: Inputs }[] = [
+  {
+    name: "High-Intent Cart",
+    hint: "Premium member deep in an email-driven session, 5-item cart",
+    values: {
+      Session_Duration_Min: 24, Pages_Viewed: 12, Products_Viewed: 7,
+      Cart_Items: 5, Cart_Value_INR: 3600, Discount_Percent: 15,
+      Previous_Orders: 6, Days_Since_Last_Visit: 2, Email_Open_Rate: 0.8,
+      Customer_Rating: 4.5, Returns_Last_Year: 0,
+      Gender: "Female", Device_Type: "Mobile", Traffic_Source: "Email",
+      Membership_Type: "Premium", Payment_Method: "Credit Card",
+    },
+  },
+  {
+    name: "Frequent Returner",
+    hint: "Active shopper but 4 returns last year — watch the 0.74x odds dampener",
+    values: {
+      Session_Duration_Min: 11, Pages_Viewed: 7, Products_Viewed: 4,
+      Cart_Items: 2, Cart_Value_INR: 1500, Discount_Percent: 10,
+      Previous_Orders: 6, Days_Since_Last_Visit: 5, Email_Open_Rate: 0.6,
+      Customer_Rating: 3.5, Returns_Last_Year: 4,
+      Gender: "Male", Device_Type: "Desktop", Traffic_Source: "Organic",
+      Membership_Type: "Regular", Payment_Method: "UPI",
+    },
+  },
+  {
+    name: "Dormant Visitor",
+    hint: "Long-time-away, empty cart — nurture, don't retarget",
+    values: {
+      Session_Duration_Min: 4, Pages_Viewed: 2, Products_Viewed: 1,
+      Cart_Items: 0, Cart_Value_INR: 0, Discount_Percent: 5,
+      Previous_Orders: 1, Days_Since_Last_Visit: 45, Email_Open_Rate: 0.2,
+      Customer_Rating: 3.0, Returns_Last_Year: 1,
+      Gender: "Female", Device_Type: "Mobile", Traffic_Source: "Paid Ads",
+      Membership_Type: "New", Payment_Method: "Cash on Delivery",
+    },
+  },
+];
+
 /** Exact client-side replication of the fitted Python pipeline (imputation defaults,
  *  IQR capping, standardization, one-hot, logistic weights). Mirrors the pytest
  *  parity test in tests/test_dashboard_exports.py. */
@@ -86,6 +126,24 @@ export default function Simulator() {
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
       <div className="lg:col-span-3">
+        <div className="mb-3 flex flex-wrap gap-2">
+          {PRESETS.map((p) => (
+            <button
+              key={p.name}
+              onClick={() => setInputs(p.values)}
+              title={p.hint}
+              className="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-700 ring-1 ring-brand-500/30 hover:bg-brand-100"
+            >
+              {p.name}
+            </button>
+          ))}
+          <button
+            onClick={() => setInputs(initialInputs)}
+            className="rounded-full px-3 py-1.5 text-xs font-medium text-ink-600 ring-1 ring-ink-300 hover:bg-ink-100"
+          >
+            Reset to Median
+          </button>
+        </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {numCols.map((col) => {
             const m = numMeta[col];
