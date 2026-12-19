@@ -171,7 +171,7 @@ export default function Simulator() {
             {PRESETS.map((p) => (
               <button
                 key={p.name}
-                onClick={() => setInputs(p.values)}
+                onClick={() => setInputs({ ...initialInputs, ...p.values })}
                 title={p.hint}
                 className="rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 ring-1 ring-indigo-300 hover:bg-indigo-100"
               >

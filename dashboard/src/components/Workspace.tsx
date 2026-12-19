@@ -32,9 +32,9 @@ function Header({ onOpenAi }: { onOpenAi: () => void }) {
           <div className="inline-flex items-center rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-emerald-300 ring-1 ring-emerald-400/40">
             PROJECT 04 · ML CLASSIFICATION
           </div>
-          <div className="mt-1 flex items-baseline gap-3">
-            <h1 className="truncate text-lg font-bold leading-tight">Shopper Conversion Intelligence</h1>
-            <span className="hidden truncate text-xs text-slate-400 md:inline">
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+            <h1 className="text-base font-bold leading-tight lg:text-lg">Shopper Conversion Intelligence</h1>
+            <span className="hidden truncate text-xs text-slate-400 xl:inline">
               Priyanshu Sawant · Logistic Regression Propensity Engine (n = 10,000)
             </span>
           </div>
