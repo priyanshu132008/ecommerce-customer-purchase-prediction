@@ -1,0 +1,301 @@
+{
+  "dataset_overview": {
+    "rows": 10000,
+    "columns": 19,
+    "duplicate_rows": 0,
+    "total_missing_values": 2514,
+    "missing_by_column": {
+      "Age": {
+        "count": 238,
+        "pct": 2.38
+      },
+      "Gender": {
+        "count": 204,
+        "pct": 2.04
+      },
+      "Device_Type": {
+        "count": 145,
+        "pct": 1.45
+      },
+      "Traffic_Source": {
+        "count": 240,
+        "pct": 2.4
+      },
+      "Membership_Type": {
+        "count": 209,
+        "pct": 2.09
+      },
+      "Payment_Method": {
+        "count": 213,
+        "pct": 2.13
+      },
+      "Session_Duration_Min": {
+        "count": 224,
+        "pct": 2.24
+      },
+      "Cart_Value_INR": {
+        "count": 325,
+        "pct": 3.25
+      },
+      "Discount_Percent": {
+        "count": 211,
+        "pct": 2.11
+      },
+      "Days_Since_Last_Visit": {
+        "count": 180,
+        "pct": 1.8
+      },
+      "Customer_Rating": {
+        "count": 325,
+        "pct": 3.25
+      }
+    },
+    "purchase_customers": 6480,
+    "non_purchase_customers": 3520,
+    "conversion_rate": 0.648
+  },
+  "conversion_by_categories": {
+    "Gender": {
+      "Female": {
+        "customers": 4889,
+        "conversion_rate": 0.6484
+      },
+      "Male": {
+        "customers": 4622,
+        "conversion_rate": 0.6489
+      },
+      "Other": {
+        "customers": 285,
+        "conversion_rate": 0.6316
+      },
+      "nan": {
+        "customers": 204,
+        "conversion_rate": 0.6422
+      }
+    },
+    "Device_Type": {
+      "Desktop": {
+        "customers": 3023,
+        "conversion_rate": 0.6666
+      },
+      "Mobile": {
+        "customers": 6056,
+        "conversion_rate": 0.6356
+      },
+      "Tablet": {
+        "customers": 776,
+        "conversion_rate": 0.6714
+      },
+      "nan": {
+        "customers": 145,
+        "conversion_rate": 0.6552
+      }
+    },
+    "Traffic_Source": {
+      "Email": {
+        "customers": 1443,
+        "conversion_rate": 0.7006
+      },
+      "Organic": {
+        "customers": 2952,
+        "conversion_rate": 0.6348
+      },
+      "Paid Ads": {
+        "customers": 2414,
+        "conversion_rate": 0.6512
+      },
+      "Referral": {
+        "customers": 997,
+        "conversion_rate": 0.6299
+      },
+      "Social Media": {
+        "customers": 1954,
+        "conversion_rate": 0.6351
+      },
+      "nan": {
+        "customers": 240,
+        "conversion_rate": 0.6417
+      }
+    },
+    "Membership_Type": {
+      "New": {
+        "customers": 4119,
+        "conversion_rate": 0.6099
+      },
+      "Premium": {
+        "customers": 1446,
+        "conversion_rate": 0.7213
+      },
+      "Regular": {
+        "customers": 4226,
+        "conversion_rate": 0.6607
+      },
+      "nan": {
+        "customers": 209,
+        "conversion_rate": 0.6364
+      }
+    },
+    "Payment_Method": {
+      "Cash on Delivery": {
+        "customers": 987,
+        "conversion_rate": 0.6434
+      },
+      "Credit Card": {
+        "customers": 2433,
+        "conversion_rate": 0.6498
+      },
+      "Debit Card": {
+        "customers": 1991,
+        "conversion_rate": 0.6414
+      },
+      "UPI": {
+        "customers": 2900,
+        "conversion_rate": 0.6566
+      },
+      "Wallet": {
+        "customers": 1476,
+        "conversion_rate": 0.643
+      },
+      "nan": {
+        "customers": 213,
+        "conversion_rate": 0.6291
+      }
+    }
+  },
+  "num_means_by_class": {
+    "Age": {
+      "mean_no_purchase": 34.141,
+      "mean_purchase": 34.119
+    },
+    "Session_Duration_Min": {
+      "mean_no_purchase": 11.745,
+      "mean_purchase": 13.862
+    },
+    "Pages_Viewed": {
+      "mean_no_purchase": 6.932,
+      "mean_purchase": 7.46
+    },
+    "Products_Viewed": {
+      "mean_no_purchase": 3.695,
+      "mean_purchase": 4.152
+    },
+    "Cart_Items": {
+      "mean_no_purchase": 1.137,
+      "mean_purchase": 1.733
+    },
+    "Cart_Value_INR": {
+      "mean_no_purchase": 1630.084,
+      "mean_purchase": 2065.421
+    },
+    "Discount_Percent": {
+      "mean_no_purchase": 11.63,
+      "mean_purchase": 12.475
+    },
+    "Previous_Orders": {
+      "mean_no_purchase": 2.807,
+      "mean_purchase": 3.102
+    },
+    "Days_Since_Last_Visit": {
+      "mean_no_purchase": 14.878,
+      "mean_purchase": 12.459
+    },
+    "Email_Open_Rate": {
+      "mean_no_purchase": 0.488,
+      "mean_purchase": 0.507
+    },
+    "Customer_Rating": {
+      "mean_no_purchase": 3.741,
+      "mean_purchase": 3.799
+    },
+    "Returns_Last_Year": {
+      "mean_no_purchase": 0.651,
+      "mean_purchase": 0.575
+    }
+  },
+  "outlier_capping": {
+    "Session_Duration_Min": {
+      "lower_bound": -7.659999999999998,
+      "upper_bound": 30.979999999999997,
+      "rows_capped": 290,
+      "pct_rows_capped": 3.62,
+      "pre_cap_max": 227.75604599172198,
+      "post_cap_max": 30.979999999999997,
+      "pre_cap_p99": 42.19140000000003,
+      "post_cap_p99": 30.979999999999997
+    },
+    "Pages_Viewed": {
+      "lower_bound": -1.0,
+      "upper_bound": 15.0,
+      "rows_capped": 38,
+      "pct_rows_capped": 0.47,
+      "pre_cap_max": 148.075292400642,
+      "post_cap_max": 15.0,
+      "pre_cap_p99": 14.0,
+      "post_cap_p99": 14.0
+    },
+    "Cart_Value_INR": {
+      "lower_bound": -1290.3912500000006,
+      "upper_bound": 4382.13875,
+      "rows_capped": 285,
+      "pct_rows_capped": 3.56,
+      "pre_cap_max": 88342.75736696017,
+      "post_cap_max": 4382.13875,
+      "pre_cap_p99": 6264.197200000009,
+      "post_cap_p99": 4382.13875
+    },
+    "Discount_Percent": {
+      "lower_bound": -7.72375,
+      "upper_bound": 30.52625,
+      "rows_capped": 145,
+      "pct_rows_capped": 1.81,
+      "pre_cap_max": 99.14968981606803,
+      "post_cap_max": 30.52625,
+      "pre_cap_p99": 33.59010000000001,
+      "post_cap_p99": 30.52625
+    },
+    "Days_Since_Last_Visit": {
+      "lower_bound": -15.968749999999998,
+      "upper_bound": 35.92125,
+      "rows_capped": 421,
+      "pct_rows_capped": 5.26,
+      "pre_cap_max": 671.7721286577103,
+      "post_cap_max": 35.92125,
+      "pre_cap_p99": 57.947300000000155,
+      "post_cap_p99": 35.92125
+    }
+  },
+  "top_mutual_information": [
+    {
+      "feature": "Cart_Items",
+      "score": 0.0276
+    },
+    {
+      "feature": "Cart_Value_INR",
+      "score": 0.0201
+    },
+    {
+      "feature": "Customer_Rating",
+      "score": 0.015
+    },
+    {
+      "feature": "Traffic_Source_Paid Ads",
+      "score": 0.0132
+    },
+    {
+      "feature": "Membership_Type_New",
+      "score": 0.0127
+    },
+    {
+      "feature": "Traffic_Source_Email",
+      "score": 0.0108
+    },
+    {
+      "feature": "Membership_Type_Regular",
+      "score": 0.009
+    },
+    {
+      "feature": "Pages_Viewed",
+      "score": 0.009
+    }
+  ]
+}

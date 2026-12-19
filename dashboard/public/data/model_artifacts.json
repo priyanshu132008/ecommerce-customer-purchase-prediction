@@ -1,0 +1,229 @@
+{
+  "generated_by": "src/export_artifacts.py",
+  "target": {
+    "column": "Purchase",
+    "1": "Purchase",
+    "0": "No Purchase"
+  },
+  "feature_order": [
+    "Age",
+    "Session_Duration_Min",
+    "Pages_Viewed",
+    "Products_Viewed",
+    "Cart_Items",
+    "Cart_Value_INR",
+    "Discount_Percent",
+    "Previous_Orders",
+    "Days_Since_Last_Visit",
+    "Email_Open_Rate",
+    "Customer_Rating",
+    "Returns_Last_Year",
+    "Gender_Female",
+    "Gender_Male",
+    "Gender_Other",
+    "Device_Type_Desktop",
+    "Device_Type_Mobile",
+    "Device_Type_Tablet",
+    "Traffic_Source_Email",
+    "Traffic_Source_Organic",
+    "Traffic_Source_Paid Ads",
+    "Traffic_Source_Referral",
+    "Traffic_Source_Social Media",
+    "Membership_Type_New",
+    "Membership_Type_Premium",
+    "Membership_Type_Regular",
+    "Payment_Method_Cash on Delivery",
+    "Payment_Method_Credit Card",
+    "Payment_Method_Debit Card",
+    "Payment_Method_UPI",
+    "Payment_Method_Wallet"
+  ],
+  "numeric_features": [
+    "Age",
+    "Session_Duration_Min",
+    "Pages_Viewed",
+    "Products_Viewed",
+    "Cart_Items",
+    "Cart_Value_INR",
+    "Discount_Percent",
+    "Previous_Orders",
+    "Days_Since_Last_Visit",
+    "Email_Open_Rate",
+    "Customer_Rating",
+    "Returns_Last_Year"
+  ],
+  "capped_features": [
+    "Session_Duration_Min",
+    "Pages_Viewed",
+    "Cart_Value_INR",
+    "Discount_Percent",
+    "Days_Since_Last_Visit"
+  ],
+  "capper_bounds": {
+    "Session_Duration_Min": [
+      -7.659999999999998,
+      30.979999999999997
+    ],
+    "Pages_Viewed": [
+      -1.0,
+      15.0
+    ],
+    "Cart_Value_INR": [
+      -1290.3912500000006,
+      4382.13875
+    ],
+    "Discount_Percent": [
+      -7.72375,
+      30.52625
+    ],
+    "Days_Since_Last_Visit": [
+      -15.968749999999998,
+      35.92125
+    ]
+  },
+  "scaler": {
+    "feature_list": [
+      "Age",
+      "Session_Duration_Min",
+      "Pages_Viewed",
+      "Products_Viewed",
+      "Cart_Items",
+      "Cart_Value_INR",
+      "Discount_Percent",
+      "Previous_Orders",
+      "Days_Since_Last_Visit",
+      "Email_Open_Rate",
+      "Customer_Rating",
+      "Returns_Last_Year"
+    ],
+    "mean": [
+      34.073375,
+      12.375845000000012,
+      7.00475,
+      3.996875,
+      1.522125,
+      1656.2607292187377,
+      12.020227031250041,
+      2.994125,
+      11.478194531250056,
+      0.5012826249999986,
+      3.7813137499999785,
+      0.60525
+    ],
+    "scale": [
+      9.419686359395131,
+      7.313090985416176,
+      2.4542264438106294,
+      2.0091951708022564,
+      1.2287231113538173,
+      1073.5264707502083,
+      6.975918113425256,
+      1.72274214099937,
+      10.088447656726373,
+      0.29091952538134974,
+      0.7427344993743932,
+      0.7808152390290505
+    ]
+  },
+  "onehot": {
+    "feature_list": [
+      "Gender",
+      "Device_Type",
+      "Traffic_Source",
+      "Membership_Type",
+      "Payment_Method"
+    ],
+    "categories": {
+      "Gender": [
+        "Female",
+        "Male",
+        "Other"
+      ],
+      "Device_Type": [
+        "Desktop",
+        "Mobile",
+        "Tablet"
+      ],
+      "Traffic_Source": [
+        "Email",
+        "Organic",
+        "Paid Ads",
+        "Referral",
+        "Social Media"
+      ],
+      "Membership_Type": [
+        "New",
+        "Premium",
+        "Regular"
+      ],
+      "Payment_Method": [
+        "Cash on Delivery",
+        "Credit Card",
+        "Debit Card",
+        "UPI",
+        "Wallet"
+      ]
+    }
+  },
+  "logistic_regression": {
+    "coefficients": [
+      -0.00457328238735957,
+      0.2502788152614822,
+      0.2400551558810016,
+      0.23747508236740722,
+      0.5551131553692057,
+      0.3736301946461493,
+      0.1356864713139874,
+      0.20029183787472657,
+      -0.19672021459167371,
+      0.0767344783737571,
+      0.0811374473996345,
+      -0.10605332722183884,
+      0.03289734739554834,
+      0.0003184738058491967,
+      -0.03238271222388039,
+      0.08481113865975437,
+      -0.10485369858276183,
+      0.020875668900524624,
+      0.17104236874092907,
+      -0.058441601471737555,
+      0.00036904427171869085,
+      -0.04179023939248046,
+      -0.07034646317091256,
+      -0.20289558411357747,
+      0.20173797152835093,
+      0.0019907215627436177,
+      -0.00812189799379987,
+      -0.0025558614382091976,
+      0.0016522146317819084,
+      0.03457920629971143,
+      -0.024720552521966963
+    ],
+    "intercept": 0.8020946624325788,
+    "best_C": 0.01,
+    "best_class_weight": "None"
+  },
+  "decision_threshold": {
+    "optimal_f1": 0.414,
+    "default": 0.5
+  },
+  "default_inputs": {
+    "Age": 34.0,
+    "Session_Duration_Min": 10.83,
+    "Pages_Viewed": 7.0,
+    "Products_Viewed": 4.0,
+    "Cart_Items": 1.0,
+    "Cart_Value_INR": 1430.0749999999998,
+    "Discount_Percent": 10.91,
+    "Previous_Orders": 3.0,
+    "Days_Since_Last_Visit": 8.46,
+    "Email_Open_Rate": 0.501,
+    "Customer_Rating": 3.8,
+    "Returns_Last_Year": 0.0,
+    "Gender": "Female",
+    "Device_Type": "Mobile",
+    "Traffic_Source": "Organic",
+    "Membership_Type": "Regular",
+    "Payment_Method": "UPI"
+  }
+}
